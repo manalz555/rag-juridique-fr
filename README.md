@@ -1,5 +1,6 @@
 # RAG juridique FR : un RAG évalué comme en recherche
 
+[![CI](https://github.com/manalz555/rag-juridique-fr/actions/workflows/ci.yml/badge.svg)](https://github.com/manalz555/rag-juridique-fr/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Licence](https://img.shields.io/badge/licence-MIT-green)
 
