@@ -1,0 +1,16 @@
+# Les index (data/) sont construits une fois sur la machine hôte avec scripts/build_index.py,
+# puis montés dans les conteneurs. Le cache des modèles Hugging Face est partagé.
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    env_file: [{path: .env, required: false}]
+    volumes: ["./data:/app/data", "hf-cache:/app/.cache/huggingface"]
+  ui:
+    build: .
+    command: ["streamlit", "run", "app/streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    ports: ["8501:8501"]
+    env_file: [{path: .env, required: false}]
+    volumes: ["./data:/app/data", "hf-cache:/app/.cache/huggingface"]
+volumes:
+  hf-cache:
